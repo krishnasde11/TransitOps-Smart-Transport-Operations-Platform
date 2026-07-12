@@ -1,3 +1,4 @@
+<img width="808" height="589" alt="image" src="https://github.com/user-attachments/assets/3aa11d3c-24e1-4f1c-89e9-f4c8e3236225" />
 # TransitOps - Smart Transport Operations Platform: Odoo Hackathon 2026
 
 TransitOps is a comprehensive transport operations platform that digitizes vehicle registries, driver compliance, trip dispatches, maintenance logs, and financial expenses. The platform provides robust operational insights, live telemetry updates, and automated calculations for vehicle ROI and fuel efficiency.
