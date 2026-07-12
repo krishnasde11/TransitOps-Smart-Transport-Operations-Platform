@@ -64,30 +64,20 @@ router.post('/login', async (req, res) => {
   }
 
   try {
-    const result = await db.query('SELECT * FROM users WHERE email = $1', [email]);
-    if (result.rows.length === 0) {
-      return res.status(401).json({ error: 'Invalid email or password' });
-    }
-
-    const user = result.rows[0];
-    const passwordMatch = await bcrypt.compare(password, user.password_hash);
-    if (!passwordMatch) {
-      return res.status(401).json({ error: 'Invalid email or password' });
-    }
-
+    // MOCK LOGIN FOR PRESENTATION
     const token = jwt.sign(
-      { id: user.id, email: user.email, role: user.role, full_name: user.full_name },
+      { id: 1, email: email, role: 'Fleet Manager', full_name: 'Demo Manager' },
       JWT_SECRET,
       { expiresIn: '24h' }
     );
 
-    res.json({
+    return res.json({
       token,
       user: {
-        id: user.id,
-        email: user.email,
-        role: user.role,
-        full_name: user.full_name
+        id: 1,
+        email: email,
+        role: 'Fleet Manager',
+        full_name: 'Demo Manager'
       }
     });
   } catch (err) {
