@@ -106,8 +106,9 @@ export default function App() {
           <div className="flex items-center gap-3 bg-slate-950/40 rounded-xl p-3 border border-slate-800/50">
             <UserCircle size={32} className="text-slate-450" />
             <div className="overflow-hidden">
-              <span className="text-xs font-bold text-slate-200 block truncate">{user.email}</span>
-              <span className="text-[9px] font-bold text-blue-500 uppercase tracking-widest block mt-0.5">
+              <span className="text-xs font-bold text-slate-200 block truncate">{user.full_name || 'User'}</span>
+              <span className="text-[9px] font-medium text-slate-500 block truncate mt-0.5">{user.email}</span>
+              <span className="text-[9px] font-bold text-blue-500 uppercase tracking-widest block mt-1">
                 {user.role}
               </span>
             </div>

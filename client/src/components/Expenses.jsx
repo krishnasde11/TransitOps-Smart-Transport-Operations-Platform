@@ -41,7 +41,7 @@ export default function Expenses({ userRole }) {
       const token = localStorage.getItem('token');
       const [expensesRes, fuelRes, vehiclesRes] = await Promise.all([
         fetch('/api/expenses', { headers: { 'Authorization': `Bearer ${token}` } }),
-        fetch('/api/expenses/fuel', { headers: { 'Authorization': `Bearer ${token}` } }),
+        fetch('/api/fuel', { headers: { 'Authorization': `Bearer ${token}` } }),
         fetch('/api/vehicles', { headers: { 'Authorization': `Bearer ${token}` } })
       ]);
 
@@ -137,7 +137,7 @@ export default function Expenses({ userRole }) {
 
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch('/api/expenses/fuel', {
+      const response = await fetch('/api/fuel', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

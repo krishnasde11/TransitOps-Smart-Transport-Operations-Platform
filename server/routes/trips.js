@@ -136,6 +136,14 @@ router.post('/:id/dispatch', authenticateToken, authorizeRoles('Fleet Manager', 
       return res.status(400).json({ error: `Vehicle is currently ${vehicle.status} (expected Available)` });
     }
 
+    // Recheck cargo capacity during dispatch transaction boundary
+    if (Number(trip.cargo_weight) > Number(vehicle.max_load_capacity)) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ 
+        error: `Cargo weight (${trip.cargo_weight} kg) exceeds vehicle's maximum capacity (${vehicle.max_load_capacity} kg)` 
+      });
+    }
+
     // 3. Lock and Check Driver Status
     const driverRes = await client.query('SELECT * FROM drivers WHERE id = $1 FOR UPDATE', [trip.driver_id]);
     const driver = driverRes.rows[0];

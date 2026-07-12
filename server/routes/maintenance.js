@@ -54,6 +54,10 @@ router.post('/', authenticateToken, authorizeRoles('Fleet Manager'), async (req,
       await client.query('ROLLBACK');
       return res.status(400).json({ error: 'Cannot open maintenance for a vehicle currently on a trip' });
     }
+    if (vehicle.status === 'In Shop') {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ error: 'Vehicle already has active maintenance' });
+    }
 
     const startDateVal = start_date || new Date().toISOString().split('T')[0];
 
